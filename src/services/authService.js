@@ -1,9 +1,14 @@
 import { account } from "@/lib/appwriteAuth";
 import { ID } from "appwrite";
-
+import { createUserInDB } from "./dbService";
 export const signup = async ({ email, password, name }) => {
   const user = await account.create(ID.unique(), email, password, name);
   await account.createEmailPasswordSession(email, password);
+  await createUserInDB({
+    userId: user.$id,
+    email,
+    name,
+  });
   return user;
 };
 
