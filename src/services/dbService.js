@@ -1,5 +1,5 @@
 import client from "@/lib/appwrite";
-import { Databases, ID } from "appwrite";
+import { Databases, ID, Permission, Role } from "appwrite";
 
 const databases = new Databases(client);
 
@@ -16,6 +16,7 @@ export const createUserInDB = async ({ userId, email, name }) => {
       email,
       name,
     },
+    [Permission.read(Role.user(userId)), Permission.write(Role.user(userId))],
   );
 
   return user;

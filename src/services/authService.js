@@ -11,7 +11,10 @@ export const signup = async ({ email, password, name }) => {
   });
   return user;
 };
-
+export const login = async ({ email, password }) => {
+  const session = await account.createEmailPasswordSession(email, password);
+  return session;
+};
 export const logout = async () => {
   await account.deleteSession("current");
 };
