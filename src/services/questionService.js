@@ -22,3 +22,12 @@ export const createQuestion = async ({ title, description, userId, tags }) => {
 
   return question;
 };
+
+export const getQuestions = async () => {
+  const response = await databases.listDocuments(
+    DATABASE_ID,
+    QUESTIONS_COLLECTION_ID,
+  );
+
+  return response.documents;
+};
