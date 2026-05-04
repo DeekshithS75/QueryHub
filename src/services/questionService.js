@@ -7,7 +7,7 @@ const DATABASE_ID = "queryhub_db";
 const QUESTIONS_COLLECTION_ID = "questions";
 
 export const createQuestion = async ({ title, description, userId, tags }) => {
-  const question = await databases.createDocument(
+  return await databases.createDocument(
     DATABASE_ID,
     QUESTIONS_COLLECTION_ID,
     ID.unique(),
@@ -17,12 +17,13 @@ export const createQuestion = async ({ title, description, userId, tags }) => {
       userId,
       tags,
     },
-    [Permission.read(Role.any()), Permission.write(Role.user(userId))],
+    [
+      Permission.read(Role.any()),
+      Permission.update(Role.any()),
+      Permission.delete(Role.any()),
+    ],
   );
-
-  return question;
 };
-
 export const getQuestions = async () => {
   const response = await databases.listDocuments(
     DATABASE_ID,
@@ -30,4 +31,14 @@ export const getQuestions = async () => {
   );
 
   return response.documents;
+};
+
+export const getQuestionById = async (id) => {
+  const response = await databases.getDocument(
+    DATABASE_ID,
+    QUESTIONS_COLLECTION_ID,
+    id,
+  );
+
+  return response;
 };
