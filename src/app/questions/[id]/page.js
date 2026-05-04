@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { getQuestionById } from "@/services/questionService";
 import { createAnswer, getAnswersByQuestion } from "@/services/questionService";
+import { vote } from "@/services/questionService";
 export default function QuestionDetail() {
   const { id } = useParams();
   const [question, setQuestion] = useState(null);
@@ -55,6 +56,25 @@ export default function QuestionDetail() {
       setAnswers(updatedAnswers);
     } catch (error) {
       console.error("Answer error:", error);
+    }
+  };
+
+  const handleVote = async (type) => {
+    try {
+      if (!user) {
+        console.log("Login required");
+        return;
+      }
+
+      const result = await vote({
+        userId: user.$id,
+        targetId: id,
+        type,
+      });
+
+      console.log(result);
+    } catch (error) {
+      console.error("Vote error:", error);
     }
   };
 
