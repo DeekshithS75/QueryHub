@@ -1,5 +1,5 @@
 import client from "@/lib/appwrite";
-import { Databases, ID, Permission, Role } from "appwrite";
+import { Databases, ID, Role, Query } from "appwrite";
 
 const databases = new Databases(client);
 
@@ -15,9 +15,24 @@ export const createUserInDB = async ({ userId, email, name }) => {
       userId,
       email,
       name,
-    },
-    [Permission.read(Role.user(userId)), Permission.write(Role.user(userId))],
+    }
   );
 
   return user;
+};
+
+export const getUserById = async (userId) => {
+  try {
+    const response = await databases.listDocuments(
+      DATABASE_ID,
+      USERS_COLLECTION_ID,
+      [Query.equal("userId", userId)]
+    );
+    if (response.documents.length > 0) {
+      return response.documents[0];
+    }
+  } catch (error) {
+    console.error("Error fetching user:", error);
+  }
+  return null;
 };

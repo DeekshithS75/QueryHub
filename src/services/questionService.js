@@ -16,12 +16,7 @@ export const createQuestion = async ({ title, description, userId, tags }) => {
       description,
       userId,
       tags,
-    },
-    [
-      Permission.read(Role.any()),
-      Permission.update(Role.any()),
-      Permission.delete(Role.any()),
-    ],
+    }
   );
 };
 export const getQuestions = async () => {
@@ -52,12 +47,7 @@ export const createAnswer = async ({ content, questionId, userId }) => {
       content,
       questionId,
       userId,
-    },
-    [
-      Permission.read(Role.any()),
-      Permission.update(Role.any()),
-      Permission.delete(Role.any()),
-    ],
+    }
   );
 };
 
@@ -79,7 +69,8 @@ export const vote = async ({ userId, targetId, type }) => {
     const voteDoc = existing.documents[0];
 
     if (voteDoc.type === type) {
-      return "already voted";
+      await databases.deleteDocument(DATABASE_ID, "votes", voteDoc.$id);
+      return "removed vote";
     }
 
     await databases.updateDocument(DATABASE_ID, "votes", voteDoc.$id, { type });
@@ -95,13 +86,17 @@ export const vote = async ({ userId, targetId, type }) => {
       userId,
       targetId,
       type,
-    },
-    [
-      Permission.read(Role.any()),
-      Permission.update(Role.any()),
-      Permission.delete(Role.any()),
-    ],
+    }
   );
 
   return "new vote";
+};
+
+export const getVotesForTargets = async (targetIds) => {
+  if (!targetIds || targetIds.length === 0) return [];
+  const response = await databases.listDocuments(DATABASE_ID, "votes", [
+    Query.equal("targetId", targetIds),
+    Query.limit(1000)
+  ]);
+  return response.documents;
 };

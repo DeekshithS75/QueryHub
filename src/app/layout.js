@@ -14,6 +14,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="bg-black text-white">
         <AuthProvider>
+          {!hideNavbar && <Navbar />}
           <main>{children}</main>
         </AuthProvider>
       </body>

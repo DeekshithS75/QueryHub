@@ -15,9 +15,13 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
 
   const handleLogin = async () => {
-    const user = await login({ email, password });
-    setUser(user);
-    router.push("/questions");
+    try {
+      const user = await login({ email, password });
+      setUser(user);
+      router.push("/questions");
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   return (
@@ -30,30 +34,29 @@ export default function LoginPage() {
 
           <input
             placeholder="Email"
-            className="w-full mb-4 p-3 bg-black/40 border border-gray-700 rounded"
+            className="w-full mb-4 p-3 bg-black/40 border border-gray-700 rounded focus:outline-none focus:border-pink-500 transition"
             onChange={(e) => setEmail(e.target.value)}
           />
 
           <input
             type="password"
             placeholder="Password"
-            className="w-full mb-4 p-3 bg-black/40 border border-gray-700 rounded"
+            className="w-full mb-4 p-3 bg-black/40 border border-gray-700 rounded focus:outline-none focus:border-purple-500 transition"
             onChange={(e) => setPassword(e.target.value)}
           />
 
           <button
             onClick={handleLogin}
-            className="w-full py-3 rounded-lg bg-linear-to-r from-pink-500 to-purple-500 hover:scale-105 transition"
+            className="w-full py-3 rounded-lg bg-linear-to-r from-pink-500 to-purple-500 hover:scale-105 transition font-semibold"
           >
             Login
           </button>
-          <div>
-            <div>
-              New user?{" "}
-              <Link href="/signup" className="text-blue-500 hover:underline">
-                Register
-              </Link>
-            </div>
+          
+          <div className="mt-4 text-center text-gray-400">
+            New user?{" "}
+            <Link href="/signup" className="text-pink-500 hover:text-pink-400 hover:underline transition">
+              Register
+            </Link>
           </div>
         </div>
       </div>

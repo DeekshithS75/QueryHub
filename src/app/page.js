@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import useAuthStore from "@/store/authStore";
 
 export default function LandingPage() {
+  const user = useAuthStore((s) => s.user);
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
       {/* BACKGROUND GLOW */}
@@ -44,13 +46,13 @@ export default function LandingPage() {
 
         {/* CTA */}
         <div className="mt-10 flex gap-6 flex-wrap justify-center">
-          <Link href="/ask">
+          <Link href={user ? "/ask" : "/login"}>
             <button className="px-8 py-3 rounded-xl bg-white text-black font-semibold hover:scale-105 transition">
               Ask a Question
             </button>
           </Link>
 
-          <Link href="/questions">
+          <Link href={user ? "/questions" : "/login"}>
             <button className="px-8 py-3 rounded-xl border border-gray-600 hover:border-white hover:scale-105 transition">
               Explore Questions
             </button>
